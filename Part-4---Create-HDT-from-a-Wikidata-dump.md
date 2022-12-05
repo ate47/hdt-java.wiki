@@ -53,3 +53,16 @@ Once this is prepared, you can start it with this command, On Windows, use `rdf2
 rdf2hdt.sh -multithread -config option.hdtspec latest-all.nt.gz wikidata.hdt
 ```
 
+## Output
+
+The output will be found in the `wikidata.hdt` file, you will also find in the `prof.opt` file the profiling information for benchmarking, you can read this file with the `Profiler` class of the RDFHDT-API library
+
+## Results
+
+On my computer Ryzen 5 5600 with 1TB SSD using 4 cores:
+
+- BSBM 700M Triples (2M product): 2h with kcat=20
+- Truthy: 12h with kcat=20
+- All: 48h with kcat=40
+
+
