@@ -34,7 +34,7 @@ parser.ntSimpleParser=true
 
 this parser is usually 4 to 10 times faster than the default parser (Using Jena Riot), so if you are parsing a canonical ntriples file (like the Wikidata dump files), you should definetely consider it.
 
-**Important**: The canonical parser can handle Unicode strings, making it above the canonical format not allowing it.
+**Important**: Only the space between the nodes should be respected, but no verification are made with this parser.
 
 ## Profiler
 
