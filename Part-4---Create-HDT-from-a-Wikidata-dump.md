@@ -1,6 +1,8 @@
-You can download the latest dump from this link: https://dumps.wikimedia.org/wikidatawiki/entities/
+You need to have the [RDFHDT CLI](https://github.com/ate47/hdt-java/wiki/Part-1----Install-the-RDFHDT-Command-Line-Interface-(CLI)) to run the command described in this page.
 
 ## Dump download
+
+You can download the latest dump from this link: https://dumps.wikimedia.org/wikidatawiki/entities/
 
 You have 2 types of [dump formats](https://www.mediawiki.org/wiki/Wikibase/Indexing/RDF_Dump_Format)
 
