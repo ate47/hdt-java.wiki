@@ -66,7 +66,7 @@ The output will be found in the `wikidata.hdt` file, you will also find in the `
 On my computer Ryzen 5 5600 with 1TB SSD using 4 cores and 6GB:
 
 - BSBM 700M Triples (2M product): 2h with kcat=20
-- Truthy: 12h with kcat=20
-- All: 48h with kcat=40
+- Truthy 7.2B Triples: 12h with kcat=20
+- All 17.5B Triples: 48h with kcat=40
 
 
