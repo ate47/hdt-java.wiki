@@ -45,6 +45,8 @@ if you want to create a Multi Section Dictionary, you need to add this line to t
 dictionary.type=dictionaryMultiObj
 ```
 
+It's also important to allocate at least 6GB to map the end HDT, but a least 10GB is recommended.
+
 ## Generation
 
 Once this is prepared, you can start it with this command, On Windows, use `rdf2hdt.bat` (Cmd) or `rdf2hdt.ps1` (Powershell)), the `-multithread` can be used if you want to get the progress bars instead of lines of the progress.
@@ -59,7 +61,7 @@ The output will be found in the `wikidata.hdt` file, you will also find in the `
 
 ## Results
 
-On my computer Ryzen 5 5600 with 1TB SSD using 4 cores:
+On my computer Ryzen 5 5600 with 1TB SSD using 4 cores and 6GB:
 
 - BSBM 700M Triples (2M product): 2h with kcat=20
 - Truthy: 12h with kcat=20
