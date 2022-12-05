@@ -47,7 +47,7 @@ dictionary.type=dictionaryMultiObj
 
 ## Generation
 
-Once this is prepared, you can start it with this command, On Windows, use `rdf2hdt.bat` (Cmd) or `rdf2hdt.ps1` (Powershell)), the `-multithread` can be used if you want to get the progress bars instead of a batch of the progress.
+Once this is prepared, you can start it with this command, On Windows, use `rdf2hdt.bat` (Cmd) or `rdf2hdt.ps1` (Powershell)), the `-multithread` can be used if you want to get the progress bars instead of lines of the progress.
 
 ```bash
 rdf2hdt.sh -multithread -config option.hdtspec latest-all.nt.gz wikidata.hdt
