@@ -136,3 +136,23 @@ If you are using Powershell, you can use this ~~simple~~ command to check the cu
 $date = [datetime]::Parse("2023-01-31Z16:31:00"); $date; "`ntriples: $("{0:N0}" -f (Get-Content -TotalCount 10 * | Select-String "<http://rdfs.org/ns/void#triples>" -Raw | % {$s = $_.Split(" ")[2] ; [long]($s.substring(1, $s.Length - 2)) } | Measure-Object -Sum).Sum) triples ($(((Get-Content -TotalCount 10 * | Select-String "<http://rdfs.org/ns/void#triples>" -Raw | % {$s = $_.Split(" ")[2] ; [long]($s.substring(1, $s.Length - 2)) })) -join ", "))`ndtime:   $((((ls).LastWriteTime | Measure-Object -Maximum).Maximum - $date).TotalHours)h`nsize:    $("{0:N}" -f ((ls | % {$_.Length} | Measure-Object -Sum).Sum / 1000000000))GB`nfiles:   $((ls | %{"$($_.Name) ($($_.LastWriteTime))"}) -join ", ")`n"
 ```
 
+It will give you this result for example:
+```
+mardi 31 janvier 2023 17:31:00
+
+triples: 334 740 035 triples (111464180, 111423283, 111852572)
+dtime:   1.12650158547222h
+size:    3,27GB
+files:   hdt-1.hdt (01/31/2023 17:55:54), hdt-2.hdt (01/31/2023 18:18:09), hdt-3.hdt (01/31/2023 18:38:35)
+```
+
+Which can be translated to:
+
+```
+CURRENT DATE (my system is in french)
+
+triples: NUMBER_OF_TRIPLES_PARSED triples (TRIPLES_IN_HDT1, TRIPLES_IN_HDT2, ... TRIPLES_IN_HDTK)
+dtime:   HOURS_SINCE_$date
+size:    SIZE_OF_THE_DIRECTORY GB
+files:   HDT_1 (DATE_1), HDT_2 (DATE_2), ... HDT_K (DATE_K)
+```
