@@ -129,7 +129,10 @@ loader.disk.location=gen
 loader.disk.compressWorker=3
 ```
 
+## WIP with pwsh
 
-
-
+If you are using Powershell, you can use this ~~simple~~ command to check the current created HDTs in the `loader.cattree.location/hdt-store` location
+```powershell
+$date = [datetime]::Parse("2023-01-31Z16:31:00"); $date; "`ntriples: $("{0:N0}" -f (Get-Content -TotalCount 10 * | Select-String "<http://rdfs.org/ns/void#triples>" -Raw | % {$s = $_.Split(" ")[2] ; [long]($s.substring(1, $s.Length - 2)) } | Measure-Object -Sum).Sum) triples ($(((Get-Content -TotalCount 10 * | Select-String "<http://rdfs.org/ns/void#triples>" -Raw | % {$s = $_.Split(" ")[2] ; [long]($s.substring(1, $s.Length - 2)) })) -join ", "))`ndtime:   $((((ls).LastWriteTime | Measure-Object -Maximum).Maximum - $date).TotalHours)h`nsize:    $("{0:N}" -f ((ls | % {$_.Length} | Measure-Object -Sum).Sum / 1000000000))GB`nfiles:   $((ls | %{"$($_.Name) ($($_.LastWriteTime))"}) -join ", ")`n"
+```
 
