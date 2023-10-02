@@ -156,3 +156,8 @@ dtime:   HOURS_SINCE_$date
 size:    SIZE_OF_THE_DIRECTORY GB
 files:   HDT_1 (DATE_1), HDT_2 (DATE_2), ... HDT_K (DATE_K)
 ```
+
+For bash you can run this one to get the count of triples
+```bash
+(for e in *.hdt; do head -n 3 $e | tail -n 1 | cut -d ' ' -f 3 | cut -d "\"" -f 2; done) | paste -sd+ - | bc
+```
