@@ -129,7 +129,7 @@ loader.disk.location=gen
 loader.disk.compressWorker=3
 ```
 
-## WIP with pwsh
+## Work in progress
 
 If you are using Powershell, you can use this ~~simple~~ command to check the current created HDTs in the `loader.cattree.location/hdt-store` location
 ```powershell
